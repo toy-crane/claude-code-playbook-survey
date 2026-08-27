@@ -3,14 +3,13 @@ import { expect, test } from "vitest";
 
 import Home from "@/app/page";
 
-test("홈 화면은 시작 안내 제목과 배포 링크를 보여준다", () => {
+test("홈 화면은 테마 미리보기 제목과 초대 버튼을 보여준다", () => {
   render(<Home />);
 
   expect(
-    screen.getByRole("heading", { level: 1, name: /시작하려면/i })
+    screen.getByRole("heading", { level: 1, name: /shadcn 테마 미리보기/i })
   ).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /지금 배포하기/i })).toHaveAttribute(
-    "href",
-    expect.stringContaining("vercel.com/new")
-  );
+  expect(
+    screen.getByRole("button", { name: /초대 보내기/i })
+  ).toBeInTheDocument();
 });
